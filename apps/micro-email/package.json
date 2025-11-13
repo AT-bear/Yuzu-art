@@ -1,0 +1,22 @@
+{
+  "name": "micro-email",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "start:dev": "nest start --watch --tsConfig tsconfig.app.json",
+    "build": "nest build micro-email",
+    "start:prod": "node dist/apps/micro-email/main.js"
+  },
+  "dependencies": {
+    "@nestjs-modules/mailer": "^2.0.2",
+    "@nestjs/axios": "^4.0.1",
+    "@nestjs/bull": "^11.0.4",
+    "@nestjs/terminus": "^11.0.0",
+    "bull": "^4.16.5",
+    "handlebars": "^4.7.8",
+    "nodemailer": "^7.0.10"
+  },
+  "devDependencies": {
+    "@types/bull": "^3.15.9"
+  }
+}

@@ -1,0 +1,268 @@
+
+
+services:
+  # 继承基础服务
+  redis:
+    extends:
+      file: docker-compose.base.yml
+      service: redis
+
+  mysql:
+    extends:
+      file: docker-compose.base.yml
+      service: mysql
+    environment:
+      MYSQL_DATABASE: ginger_salt_kitchen_dev
+      MYSQL_USER: mysql
+      MYSQL_PASSWORD: 123456
+
+  mailhog:
+    extends:
+      file: docker-compose.base.yml
+      service: mailhog
+
+  # API 网关
+  api-gateway:
+    build:
+      context: ../
+      dockerfile: apps/gateway/Dockerfile
+    container_name: tao-yan-kitchen-api-gateway
+    env_file:
+      - ../config/dev.env
+      - ../config/base.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../:/app
+      - /app/node_modules
+      - /app/apps/gateway/node_modules
+      - ../config:/app/config
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      email-service:
+        condition: service_healthy
+    networks:
+      - microservices
+
+#  # 认证服务
+#  auth-service:
+#    build:
+#      context: .
+#      dockerfile: ../apps/micro-auth/Dockerfile
+#      target: development
+#    container_name: tao-yan-kitchen-auth-service
+#    environment:
+#      - NODE_ENV=development
+#      - SERVICE_NAME=auth-service
+#      - SERVICE_ADDRESS=auth-service
+#      - HTTP_PORT=3001
+#      - GRPC_PORT=50051
+#      - REDIS_HOST=redis
+#      - REDIS_PORT=6379
+#      - REDIS_PASSWORD=dev_password
+#      - DATABASE_HOST=postgres
+#      - DATABASE_PORT=5432
+#      - DATABASE_USERNAME=postgres
+#      - DATABASE_PASSWORD=dev_password
+#      - DATABASE_NAME=auth_service_dev
+#      - JWT_SECRET=dev_jwt_secret_key
+#      - CONFIG_PATH=/app/config/environments/development.yaml
+#    ports:
+#      - "3001:3001"
+#    volumes:
+#      - .:/app
+#      - /app/node_modules
+#      - ./config:/app/config
+#    depends_on:
+#      redis:
+#        condition: service_healthy
+#      mysql:
+#        condition: service_healthy
+#    command: npm run start:dev
+#    networks:
+#      - microservices
+#
+#  # 用户服务
+#  user-service:
+#    build:
+#      context: .
+#      dockerfile: ../apps/micro-user/Dockerfile
+#      target: development
+#    container_name: tao-yan-kitchen-user-service
+#    environment:
+#      - NODE_ENV=development
+#      - SERVICE_NAME=user-service
+#      - SERVICE_ADDRESS=user-service
+#      - HTTP_PORT=3002
+#      - GRPC_PORT=50052
+#      - REDIS_HOST=redis
+#      - REDIS_PORT=6379
+#      - REDIS_PASSWORD=dev_password
+#      - DATABASE_HOST=postgres
+#      - DATABASE_PORT=5432
+#      - DATABASE_USERNAME=postgres
+#      - DATABASE_PASSWORD=dev_password
+#      - DATABASE_NAME=user_service_dev
+#      - CONFIG_PATH=/app/config/environments/development.yaml
+#    ports:
+#      - "3002:3002"
+#    volumes:
+#      - .:/app
+#      - /app/node_modules
+#      - ./config:/app/config
+#    depends_on:
+#      redis:
+#        condition: service_healthy
+#      mysql:
+#        condition: service_healthy
+#    command: npm run start:dev
+#    networks:
+#      - microservices
+#
+#  # 订单服务
+#  order-service:
+#    build:
+#      context: .
+#      dockerfile: ../apps/micro-order/Dockerfile
+#      target: development
+#    container_name: tao-yan-kitchen-order-service
+#    environment:
+#      - NODE_ENV=development
+#      - SERVICE_NAME=order-service
+#      - SERVICE_ADDRESS=order-service
+#      - HTTP_PORT=3003
+#      - GRPC_PORT=50053
+#      - REDIS_HOST=redis
+#      - REDIS_PORT=6379
+#      - REDIS_PASSWORD=dev_password
+#      - DATABASE_HOST=postgres
+#      - DATABASE_PORT=5432
+#      - DATABASE_USERNAME=postgres
+#      - DATABASE_PASSWORD=dev_password
+#      - DATABASE_NAME=order_service_dev
+#      - CONFIG_PATH=/app/config/environments/development.yaml
+#    ports:
+#      - "3003:3003"
+#    volumes:
+#      - .:/app
+#      - /app/node_modules
+#      - ./config:/app/config
+#    depends_on:
+#      - redis
+#      - mysql
+#      - auth-service
+#      - user-service
+#    command: npm run start:dev
+#    networks:
+#      - microservices
+#
+#  # 产品服务
+#  product-service:
+#    build:
+#      context: .
+#      dockerfile: ../apps/micro-product/Dockerfile
+#      target: development
+#    container_name: tao-yan-kitchen-product-service
+#    environment:
+#      - NODE_ENV=development
+#      - SERVICE_NAME=product-service
+#      - SERVICE_ADDRESS=product-service
+#      - HTTP_PORT=3004
+#      - GRPC_PORT=50054
+#      - REDIS_HOST=redis
+#      - REDIS_PORT=6379
+#      - REDIS_PASSWORD=dev_password
+#      - DATABASE_HOST=postgres
+#      - DATABASE_PORT=5432
+#      - DATABASE_USERNAME=postgres
+#      - DATABASE_PASSWORD=dev_password
+#      - DATABASE_NAME=product_service_dev
+#      - CONFIG_PATH=/app/config/environments/development.yaml
+#    ports:
+#      - "3004:3004"
+#    volumes:
+#      - .:/app
+#      - /app/node_modules
+#      - ./config:/app/config
+#    depends_on:
+#      - redis
+#      - mysql
+#    command: npm run start:dev
+#    networks:
+#      - microservices
+#
+#  # 支付服务
+#  payment-service:
+#    build:
+#      context: .
+#      dockerfile: ../apps/micro-payment/Dockerfile
+#      target: development
+#    container_name: tao-yan-kitchen-payment-service
+#    environment:
+#      - NODE_ENV=development
+#      - SERVICE_NAME=payment-service
+#      - SERVICE_ADDRESS=payment-service
+#      - HTTP_PORT=3005
+#      - GRPC_PORT=50055
+#      - REDIS_HOST=redis
+#      - REDIS_PORT=6379
+#      - REDIS_PASSWORD=dev_password
+#      - DATABASE_HOST=root
+#      - DATABASE_PORT=5432
+#      - DATABASE_USERNAME=root
+#      - DATABASE_PASSWORD=dev_password
+#      - DATABASE_NAME=payment_service_dev
+#      - CONFIG_PATH=/app/config/environments/development.yaml
+#    ports:
+#      - "3005:3005"
+#    volumes:
+#      - .:/app
+#      - /app/node_modules
+#      - ./config:/app/config
+#    depends_on:
+#      - redis
+#      - mysql
+#      - order-service
+#    command: npm run start:dev
+#    networks:
+#      - microservices
+
+  # 邮件服务
+  email-service:
+    build:
+      context: ../
+      dockerfile: apps/micro-email/Dockerfile
+    container_name: email-service
+    env_file: ../config/dev.env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3006/health"]  # 检测健康接口
+      interval: 30s  # 每30秒检查一次
+      timeout: 10s   # 超时时间10秒
+      retries: 3     # 重试3次仍失败则判定为不健康
+      start_period: 10s  # 启动后等待10秒再开始检查
+    ports:
+      - "3006:3006"
+      - "50056:50056"
+    volumes:
+      - ../:/app
+      - /app/node_modules
+      - /app/apps/micro-email/node_modules
+      - ./config:/app/config
+    depends_on:
+      redis:
+       condition:  service_healthy
+      mysql:
+        condition: service_healthy
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge
+
+volumes:
+  redis_data:
+  mysql_data:

@@ -1,0 +1,63 @@
+
+services:
+  # Redis 服务
+  redis:
+    image: redis:7-alpine
+    container_name: tao-yan-kitchen-redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-dev_password}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./config/redis/redis.conf:/usr/local/etc/redis/redis.conf
+    environment:
+      REDIS_PASSWORD : ${REDIS_PASSWORD:-dev_password}
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - microservices
+
+  # mysql 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: mysql8
+    environment:
+      MYSQL_DATABASE: ${DATABASE_NAME:-ginger_salt_kitchen}
+      MYSQL_USER: ${DATABASE_USERNAME:-mysql}
+      MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD:-password}
+      MYSQL_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u ${DATABASE_USERNAME:-mysql} -p${DATABASE_PASSWORD:-password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - microservices
+
+  # 邮件测试服务（开发环境）
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: tao-yan-kitchen-mailhog
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge
+    name: tao-yan-kitchen-network
+
+volumes:
+  redis_data:
+    driver: local
+  mysql_data:
+    driver: local

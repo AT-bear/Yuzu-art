@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package email;
+// gRPC 服务定义
+service EmailService {
+    rpc Send (SendEmailRequest) returns (SendEmailResponse) {};
+}
+// 发送欢迎邮件的请求参数
+message SendEmailRequest {
+    string from = 1;// 发件人邮箱
+    string to = 2; // 收件人邮箱
+    string subject = 3; // 邮件主题
+    string body = 4; // 邮件正文
+    map<string, string> metadata  = 5; // 邮件元数据，例如：{"X-Mailer": "GingerSalt"}
+
+}
+// 发送邮件响应消息
+message SendEmailResponse {
+    bool success = 1; // 是否发送成功
+    string message = 2; // 发送结果消息
+}

@@ -1,0 +1,17 @@
+# 排除本地依赖和构建产物
+node_modules/
+dist/
+*.log
+
+# 排除版本控制和IDE文件
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# 排除环境变量文件（避免敏感信息）
+.env
+.env.*
+
+# 排除子模块本地依赖（容器内会重新安装）
+apps/*/node_modules/
