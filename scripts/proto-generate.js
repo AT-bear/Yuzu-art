@@ -46,15 +46,11 @@ try {
     // 指定输出目录
     `--ts_proto_out="${config.outputDir}"`, // 输出目录加引号
     // ts-proto 配置参数
-    '--ts_proto_opt=debug=true',
     '--ts_proto_opt=nestJs=true',
+    '--ts_proto_opt=outputEncodeMethods=false',
+    '--ts_proto_opt=outputJsonMethods=false',
     '--ts_proto_opt=outputClientImpl=false',
-    '--ts_proto_opt=useClassNames=true',
-    '--ts_proto_opt=addGrpcMetadata=false',
-    '--ts_proto_opt=swagger=true',
-    '--ts_proto_opt=classValidator=true',
-    '--ts_proto_opt=outputServices=both',
-    '--ts_proto_opt=useExactTypes=false',
+
     // 递归找到的所有 proto 文件（每个路径加引号）
     ...protoFiles.map(file => `"${file}"`),
   ];

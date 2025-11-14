@@ -1,20 +1,29 @@
 import {Controller, Get} from '@nestjs/common';
-import { GrpcMethod } from '@nestjs/microservices';
-import { email } from '@libs/common/protos/email/email';
+import {
+  EmailServiceController,
+  EmailServiceControllerMethods,
+  type SendEmailRequest,
+  SendEmailResponse,
+} from '@libs/common/protos/email/email';
 import { MicroEmailService } from './micro-email.service';
-type SendEmailRequest = email.SendEmailRequest;
+import { Metadata } from '@grpc/grpc-js';
+import { Observable } from 'rxjs';
+import { GrpcMethod } from '@nestjs/microservices';
 
-
+// @EmailServiceControllerMethods()
 @Controller()
-export class MicroEmailController {
+export class MicroEmailController implements EmailServiceController{
   constructor(private readonly microEmailService: MicroEmailService) {}
-
-
-
   @GrpcMethod('EmailService', 'send')
-  send(data:SendEmailRequest) {
-    console.log('请求参数',data);
-    return this.microEmailService.sendWelcomeEmail(data);
+  send(request: SendEmailRequest, metadata?: Metadata): Promise<SendEmailResponse> | Observable<SendEmailResponse> | SendEmailResponse {
+    console.log('1',request)
+    return this.microEmailService.sendWelcomeEmail(request);
   }
+
+
+
+
+
+
 
 }

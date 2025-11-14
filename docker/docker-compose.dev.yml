@@ -16,17 +16,13 @@ services:
       MYSQL_USER: mysql
       MYSQL_PASSWORD: 123456
 
-  mailhog:
-    extends:
-      file: docker-compose.base.yml
-      service: mailhog
 
   # API 网关
   api-gateway:
     build:
       context: ../
       dockerfile: apps/gateway/Dockerfile
-    container_name: tao-yan-kitchen-api-gateway
+    container_name: api-gateway
     env_file:
       - ../config/dev.env
       - ../config/base.env

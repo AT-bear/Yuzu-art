@@ -1,11 +1,12 @@
 import { ClientOptions, Transport } from '@nestjs/microservices';
 import { join } from 'path';
+import * as process from 'process';
 
 export  const  emailGrpcClientOptions:ClientOptions = {
   transport: Transport.GRPC,
   options: {
     package: 'email',
-    protoPath: join(__dirname, '../../protos/email/email.proto'),
-    url: '0.0.0.0:50056',
+    protoPath: join(process.cwd(), 'proto/email/email.proto'),
+    url: 'email-service:50056',
   },
 }

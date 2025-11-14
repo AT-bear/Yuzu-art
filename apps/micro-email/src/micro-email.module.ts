@@ -18,7 +18,7 @@ import * as process from 'process';
       useFactory: async (configService: ConfigService) => ({
         redis: {
           host: configService.get('REDIS_HOST'),
-          port: 6379,
+          port: configService.get('REDIS_PORT'),
           password: configService.get('REDIS_PASSWORD'),
         },
       }),
@@ -44,6 +44,7 @@ import * as process from 'process';
         },
         defaults: {
           from: configService.get('MAIL_FROM'),
+          subject:'Yuzu-art',
         },
         template:{
           dir:join(process.cwd(),'templates'),

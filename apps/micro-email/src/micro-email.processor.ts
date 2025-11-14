@@ -1,8 +1,8 @@
 import {Process, Processor} from "@nestjs/bull";
 import {type Job} from "bull";
 import {MailerService} from "@nestjs-modules/mailer";
-import {email} from '@libs/common/protos/email/email';
-type SendEmailRequest = email.SendEmailRequest;
+import {SendEmailRequest} from '@libs/common/protos/email/email';
+
 
 @Processor('smtp')
 export class MicroEmailProcessor {

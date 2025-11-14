@@ -1,7 +1,6 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import {type ClientGrpc } from '@nestjs/microservices';
-import { email } from '@libs/common/protos/email/email';
-type SendEmailRequest = email.SendEmailRequest;
+
 
 
 @Injectable()

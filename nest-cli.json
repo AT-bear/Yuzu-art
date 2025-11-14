@@ -10,11 +10,11 @@
         "outDir": "./dist/config"
       }
     ],
-    "plugins": ["@nestjs/swagger/plugin"],
     "watchAssets": true,
     "deleteOutDir": true,
     "webpack": true,
     "tsConfigPath": "apps/gateway/tsconfig.app.json"
+
   },
   "monorepo": true,
   "root": "apps/gateway",

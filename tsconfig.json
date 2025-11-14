@@ -23,9 +23,9 @@
     "noFallthroughCasesInSwitch": false,
     "paths": {
       "@libs/common/*": ["libs/common/src/*"],
-      "@config/*": ["config/*"]
+      "@config/*": ["config/*"],
     }
   },
-  "include": ["apps/**/*", "libs/**/*", "config/**/*"],
+  "include": ["apps/**/*","config/**/*","libs/**/*"],
   "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
 }

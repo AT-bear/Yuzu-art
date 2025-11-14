@@ -1,18 +1,18 @@
 import { Body, Controller, OnModuleInit, Post } from '@nestjs/common';
-import { EmailService } from './email.service';
 import {EmailDto} from './email.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Client, ClientGrpc } from '@nestjs/microservices';
+import { Client,type ClientGrpc } from '@nestjs/microservices';
 import { emailGrpcClientOptions } from './email.client';
+import { EmailServiceClient } from '@libs/common/protos/email/email';
 @ApiTags('邮件服务')
 @Controller('email')
 export class EmailController implements OnModuleInit{
   @Client(emailGrpcClientOptions)
   private readonly emailClient: ClientGrpc;
 
-  private emailService: EmailService;
+  private emailServiceClient: EmailServiceClient;
   onModuleInit(): any {
-    this.emailService = this.emailClient.getService<EmailService>('EmailService');
+    this.emailServiceClient = this.emailClient.getService<EmailServiceClient>('EmailService');
   }
   @ApiOperation({
     summary: '发送欢迎邮件',
@@ -23,7 +23,7 @@ export class EmailController implements OnModuleInit{
   @ApiBody({ type: EmailDto })
   @Post('send-welcome-email')
   sendWelcomeEmail(@Body() data: EmailDto) {
-    return this.emailService.sendWelcomeEmail(data);
+    return this.emailServiceClient.send(data);
   }
 
 

@@ -21,6 +21,7 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, options);
   if (configService.get<boolean>('SWAGGER_ENABLE')) {
     SwaggerModule.setup(configService.get('SWAGGER_PATH') || '/api/docs', app, document);
+    console.log('swagger 文档已启用,路径:', configService.get('SWAGGER_PATH') || '/api/docs');
   }
   await app.listen(process.env.PORT ?? 3000);
   console.log('🚀网关启动成功,端口:', process.env.PORT ?? 3000);

@@ -3,7 +3,7 @@ services:
   # Redis 服务
   redis:
     image: redis:7-alpine
-    container_name: tao-yan-kitchen-redis
+    container_name: redis
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-dev_password}
     ports:
       - "6379:6379"
@@ -41,15 +41,6 @@ services:
     networks:
       - microservices
 
-  # 邮件测试服务（开发环境）
-  mailhog:
-    image: mailhog/mailhog:latest
-    container_name: tao-yan-kitchen-mailhog
-    ports:
-      - "1025:1025"  # SMTP
-      - "8025:8025"  # Web UI
-    networks:
-      - microservices
 
 networks:
   microservices:
