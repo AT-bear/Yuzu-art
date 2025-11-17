@@ -81,43 +81,42 @@ services:
 #    networks:
 #      - microservices
 #
-#  # 用户服务
-#  user-service:
-#    build:
-#      context: .
-#      dockerfile: ../apps/micro-user/Dockerfile
-#      target: development
-#    container_name: tao-yan-kitchen-user-service
-#    environment:
-#      - NODE_ENV=development
-#      - SERVICE_NAME=user-service
-#      - SERVICE_ADDRESS=user-service
-#      - HTTP_PORT=3002
-#      - GRPC_PORT=50052
-#      - REDIS_HOST=redis
-#      - REDIS_PORT=6379
-#      - REDIS_PASSWORD=dev_password
-#      - DATABASE_HOST=postgres
-#      - DATABASE_PORT=5432
-#      - DATABASE_USERNAME=postgres
-#      - DATABASE_PASSWORD=dev_password
-#      - DATABASE_NAME=user_service_dev
-#      - CONFIG_PATH=/app/config/environments/development.yaml
-#    ports:
-#      - "3002:3002"
-#    volumes:
-#      - .:/app
-#      - /app/node_modules
-#      - ./config:/app/config
-#    depends_on:
-#      redis:
-#        condition: service_healthy
-#      mysql:
-#        condition: service_healthy
-#    command: npm run start:dev
-#    networks:
-#      - microservices
-#
+  # 用户服务
+  user-service:
+    build:
+      context: ../
+      dockerfile: apps/micro-user/Dockerfile
+    container_name: user-service
+    environment:
+      - NODE_ENV=development
+      - SERVICE_NAME=user-service
+      - SERVICE_ADDRESS=user-service
+      - HTTP_PORT=3002
+      - GRPC_PORT=50052
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=dev_password
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=dev_password
+      - DATABASE_NAME=user_service_dev
+      - CONFIG_PATH=/app/config/environments/development.yaml
+    ports:
+      - "3002:3002"
+      - "50052:50052"
+    volumes:
+      - ../:/app
+      - /app/node_modules
+      - ./config:/app/config
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    networks:
+      - microservices
+
 #  # 订单服务
 #  order-service:
 #    build:

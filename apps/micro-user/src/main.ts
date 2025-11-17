@@ -9,7 +9,7 @@ async function bootstrap() {
     options:{
       package:'cyber.user.v1',
       protoPath:join(process.cwd(),'proto/user/user.proto'),
-      url:'0.0.0.0:50051',
+      url:'0.0.0.0:50052',
     }
   });
   await app.listen();

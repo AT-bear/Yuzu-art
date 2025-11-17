@@ -16,6 +16,7 @@
     "start": "nest start",
     "start:dev:gateway": "nest start gateway --watch --tsConfig apps/gateway/tsconfig.app.json",
     "start:dev:email": "nest start micro-email --watch --tsConfig apps/micro-email/tsconfig.app.json",
+    "start:dev:user": "nest start micro-user --watch --tsConfig apps/micro-user/tsconfig.app.json",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/apps/gateway/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",

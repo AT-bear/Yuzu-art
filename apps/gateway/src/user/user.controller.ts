@@ -1,12 +1,14 @@
-import { UserListRequest, UserListResponse, UserServiceClient } from '@libs/common/protos/user/user';
+import {  UserListResponse, UserServiceClient } from '@libs/common/protos/user/user';
 import { Observable } from 'rxjs';
-import { Client, ClientGrpc } from '@nestjs/microservices';
-import { Controller, Get, OnModuleInit, Post } from '@nestjs/common';
+import { Client,type ClientGrpc } from '@nestjs/microservices';
+import { Body, Controller, Get, OnModuleInit, Post } from '@nestjs/common';
 import { userGrpcClientOptions } from './user.client';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { UserDto } from './user.dto';
+import { UserListDto } from './userList.dto';
 @ApiTags('用户服务')
 @Controller('user')
-class UserController implements OnModuleInit {
+export class UserController implements OnModuleInit {
   @Client(userGrpcClientOptions)
   private readonly userClient:ClientGrpc;
 
@@ -19,8 +21,9 @@ class UserController implements OnModuleInit {
     summary: '获取用户列表',
     description: '根据分页参数和筛选条件获取用户列表',
   })
+  @ApiBody({type:UserListDto})
   @Post('list')
-  getUserList(request: UserListRequest): Observable<UserListResponse> {
+  getUserList(@Body() request:UserListDto ): Observable<UserListResponse> {
     return this.userServiceClient.getUserList(request);
   }
 

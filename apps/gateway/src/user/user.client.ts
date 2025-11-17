@@ -7,6 +7,6 @@ export  const userGrpcClientOptions:ClientOptions={
   options: {
     package: 'cyber.user.v1',
     protoPath: join(process.cwd(), 'proto/user/user.proto'),
-    url:'user-service:50051'
+    url:'user-service:50052'
   },
 }

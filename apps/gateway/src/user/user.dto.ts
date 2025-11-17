@@ -1,7 +1,7 @@
 import { User, UserStatus } from '@libs/common/protos/user/user';
 import { Timestamp } from '@libs/common/protos/google/protobuf/timestamp';
 
-class UserDto implements User{
+export  class UserDto implements User{
   createTime: Timestamp | undefined;
   email: string;
   extra: { [p: string]: string };
