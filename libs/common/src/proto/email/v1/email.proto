@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package email;
+package cyber.email.v1;
 // gRPC 服务定义
 service EmailService {
     rpc Send (SendEmailRequest) returns (SendEmailResponse) {};

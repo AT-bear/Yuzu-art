@@ -1,0 +1,50 @@
+{
+  "name": "@yuzu-art/common",
+  "version": "2.0.0",
+  "description": "grpc protobuf microservice nestjs web framework (@common)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "homepage": "https://github.com/yuzu-art/common#readme",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json",
+    "prepublishOnly": "npm run proto:gen && npm run build",
+    "proto:gen": "node proto-generate.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.0"
+  },
+  "devDependencies": {
+    "ts-proto": "^2.8.3"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.1",
+    "@nestjs/typeorm": "^11.0.0",
+    "@nestjs/swagger": "^11.2.1",
+    "typeorm": "^0.3.27",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AT-bear/yuzu-art.git",
+    "directory": "libs/common"
+  },
+  "license": "MIT",
+  "author": "AT-bear",
+  "keywords": [
+    "nestjs",
+    "grpc",
+    "microservices",
+    "dto",
+    "protobuf",
+    "typescript",
+    "typeorm"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

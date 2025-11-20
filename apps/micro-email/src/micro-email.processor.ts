@@ -1,7 +1,7 @@
 import {Process, Processor} from "@nestjs/bull";
 import {type Job} from "bull";
 import {MailerService} from "@nestjs-modules/mailer";
-import {SendEmailRequest} from '@libs/common/protos/email/email';
+import {SendEmailRequest} from '@libs/common/protos/email/v1/email';
 
 
 @Processor('smtp')

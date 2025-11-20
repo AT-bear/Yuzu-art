@@ -1,19 +1,26 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+// 检查是否为 Windows 系统
+const isWindows = process.platform === 'win32';
+const pluginSuffix = isWindows ? '.cmd' : '';
 
 const config = {
-  protoDir: path.resolve(__dirname, '../proto'), // .proto 根目录（绝对路径）
-  outputDir: path.resolve(__dirname, '../libs/common/src/protos'), // 输出目录
-  pluginPath: path.resolve(__dirname, '../node_modules/.bin/protoc-gen-ts_proto.cmd'),
+  rootDir: path.resolve(__dirname, '../'),
+  protoDir: path.resolve(__dirname, '../common/src/proto'), // .proto 根目录（绝对路径）
+  outputDir: path.resolve(__dirname, '../common/src/protos'), // 输出目录
+  pluginPath:path.resolve(__dirname, `../node_modules/.bin/protoc-gen-ts_proto${pluginSuffix}`)
 };
+
+
+
 
 try {
   // 清空并重建输出目录
-  if (fs.existsSync(config.outputDir)) {
-    fs.rmSync(config.outputDir, { recursive: true, force: true });
-  }
-  fs.mkdirSync(config.outputDir, { recursive: true });
+  // if (fs.existsSync(config.outputDir)) {
+  //   fs.rmSync(config.outputDir, { recursive: true, force: true });
+  // }
+  // fs.mkdirSync(config.outputDir, { recursive: true });
 
   // 递归查找所有 .proto 文件
   const protoFiles = [];
@@ -39,7 +46,7 @@ try {
   // 构建命令参数（处理带空格的路径，用双引号包裹）
   const cmdParts = [
     'protoc',
-    // 指定 proto 根目录（解决相对路径问题）
+    //指定现有的 protobuf 定义
     `-I="${config.protoDir}"`, // 路径加引号，处理空格
     // 指定 ts-proto 插件路径
     `--plugin="${config.pluginPath}"`, // 插件路径加引号

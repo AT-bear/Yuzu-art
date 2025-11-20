@@ -1,4 +1,4 @@
-import { User, UserStatus } from '@libs/common/protos/user/user';
+import { User, UserStatus } from '@libs/common/protos/user/v1/user';
 import { Timestamp } from '@libs/common/protos/google/protobuf/timestamp';
 import { ApiProperty } from '@nestjs/swagger';
 

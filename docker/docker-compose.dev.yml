@@ -12,7 +12,7 @@ services:
       file: docker-compose.base.yml
       service: mysql
     environment:
-      MYSQL_DATABASE: ginger_salt_kitchen_dev
+      MYSQL_DATABASE: Yuzu_art
       MYSQL_USER: mysql
       MYSQL_PASSWORD: 123456
 

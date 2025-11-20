@@ -1,4 +1,4 @@
-import {  UserListResponse, UserServiceClient } from '@libs/common/protos/user/user';
+import {  UserServiceClient,GetUserListResponse,GetUserListRequest} from '@libs/common/protos/user/v1/user';
 import { Observable } from 'rxjs';
 import { Client,type ClientGrpc } from '@nestjs/microservices';
 import { Body, Controller, Get, OnModuleInit, Post } from '@nestjs/common';
@@ -23,7 +23,7 @@ export class UserController implements OnModuleInit {
   })
   @ApiBody({type:UserListDto})
   @Post('list')
-  getUserList(@Body() request:UserListDto ): Observable<UserListResponse> {
+  getUserList(@Body() request:UserListDto): Observable<GetUserListResponse> {
     return this.userServiceClient.getUserList(request);
   }
 

@@ -5,6 +5,7 @@ import {Transport} from "@nestjs/microservices";
 import * as process from "process";
 import { HttpAppModule } from './app-http.module';
 import { ConfigModule } from '@nestjs/config';
+import { CYBER_EMAIL_V1_PACKAGE_NAME } from '@libs/common/protos/email/v1/email';
 
 async function bootstrap() {
   try {
@@ -17,8 +18,8 @@ async function bootstrap() {
     const appGrpc = await NestFactory.createMicroservice(MicroEmailModule, {
       transport: Transport.GRPC,
       options: {
-        package: 'email',
-        protoPath: join(process.cwd(), 'proto/email/email.proto'), // 修正路径
+        package: CYBER_EMAIL_V1_PACKAGE_NAME,
+        protoPath: join(process.cwd(), 'proto/email/v1/email.proto'), // 修正路径
         url: '0.0.0.0:50056',
       },
     });

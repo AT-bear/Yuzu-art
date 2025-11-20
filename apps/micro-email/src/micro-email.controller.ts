@@ -4,7 +4,7 @@ import {
   EmailServiceControllerMethods,
   type SendEmailRequest,
   SendEmailResponse,
-} from '@libs/common/protos/email/email';
+} from '@libs/common/protos/email/v1/email';
 import { MicroEmailService } from './micro-email.service';
 import { Metadata } from '@grpc/grpc-js';
 import { Observable } from 'rxjs';

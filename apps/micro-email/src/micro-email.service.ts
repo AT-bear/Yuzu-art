@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import {InjectQueue} from "@nestjs/bull";
 import {type Queue} from "bull";
-import { SendEmailRequest, SendEmailResponse } from '@libs/common/protos/email/email';
+import { SendEmailRequest, SendEmailResponse } from '@libs/common/protos/email/v1/email';
 import { ConfigService } from '@nestjs/config';
 
 

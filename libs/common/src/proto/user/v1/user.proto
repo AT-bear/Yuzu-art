@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package cyber.user.v1;
+
+option go_package = "cyber/user/v1;userpb";
+option java_multiple_files = true;
+option java_package = "com.cyber.user.v1";
+
+import "common/v1/common.proto";
+import "common/v1/error.proto";
+import "common/v1/pagination.proto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/field_mask.proto";
+import "google/api/http.proto";
+import "google/api/annotations.proto";
+// ========================== 业务消息定义 ==========================
+
+enum UserStatus {
+  USER_STATUS_UNKNOWN = 0;
+  USER_STATUS_ACTIVE = 1;
+  USER_STATUS_INACTIVE = 2;
+  USER_STATUS_DISABLED = 3;
+}
+
+message User {
+  int64 user_id = 1;
+  string username = 2;
+  string phone = 3;
+  string email = 4;
+  UserStatus status = 5;
+  google.protobuf.Timestamp create_time = 6;
+  google.protobuf.Timestamp last_login_time = 7;
+  map<string, string> extra = 8;
+}
+
+// ========================== 接口请求/响应定义 ==========================
+
+message GetUserListRequest {
+  common.v1.PaginationRequest pagination = 1;  // 注意：这里应该是 Request 不是 Response
+  string username_like = 2;
+  UserStatus status = 3;
+  google.protobuf.Timestamp create_time_start = 4;
+  google.protobuf.Timestamp create_time_end = 5;
+}
+
+message GetUserListResponse {
+  common.v1.CommonResponse common = 1;
+  common.v1.PaginationResponse pagination = 2;  // 修正字段名
+  repeated User user_list = 3;
+}
+
+message GetUserRequest {
+  int64 user_id = 1;
+}
+
+message GetUserResponse {
+  common.v1.CommonResponse common = 1;
+  User user = 2;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string phone = 2;
+  string email = 3;
+  UserStatus initial_status = 4;
+  map<string, string> extra = 5;
+}
+
+message CreateUserResponse {
+  common.v1.CommonResponse common = 1;
+  User user = 2;
+}
+
+// 修正 UpdateUserRequest - 使用正确的 FieldMask 类型
+message UpdateUserRequest {
+  int64 user_id = 1;
+  google.protobuf.FieldMask update_mask = 2;  // 修正为正确的类型
+  string username = 3;
+  string phone = 4;
+  string email = 5;
+  UserStatus status = 6;
+  map<string, string> extra = 7;
+}
+
+message UpdateUserResponse {
+  common.v1.CommonResponse common = 1;
+  User user = 2;
+}
+
+message DeleteUserRequest {
+  int64 user_id = 1;
+}
+
+message DeleteUserResponse {
+  common.v1.CommonResponse common = 1;
+}
+
+// ========================== 服务定义 ==========================
+
+service UserService {
+  rpc GetUserList(GetUserListRequest) returns (GetUserListResponse){
+    option (google.api.http) = {
+      get: "/v1/users"
+    };
+  }
+  rpc GetUser(GetUserRequest) returns (GetUserResponse){
+    option (google.api.http) = {
+      get: "/v1/users/{user_id}"
+    };
+  }
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse){
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse){
+    option (google.api.http) = {
+      patch: "/v1/users/{user_id}"
+      body: "*"
+    };
+  }
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse){
+    option (google.api.http) = {
+      delete: "/v1/users/{user_id}"
+    };
+  }
+}

@@ -3,7 +3,7 @@ import {EmailDto} from './email.dto';
 import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Client,type ClientGrpc } from '@nestjs/microservices';
 import { emailGrpcClientOptions } from './email.client';
-import { EmailServiceClient } from '@libs/common/protos/email/email';
+import { EmailServiceClient } from '@libs/common/protos/email/v1/email';
 @ApiTags('邮件服务')
 @Controller('email')
 export class EmailController implements OnModuleInit{

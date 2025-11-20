@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package common.v1;
+
+option go_package = "common/v1;commonpb";
+option java_multiple_files = true;
+option java_package = "com.common.v1";
+
+// 错误码枚举（所有业务错误需在此扩展）
+enum ErrorCode {
+  ERROR_CODE_SUCCESS = 0;       // 成功（建议默认用0，这里兼容显示定义）
+  ERROR_CODE_UNKNOWN = 1;       // 未知错误
+  ERROR_CODE_INVALID_PARAM = 2; // 参数无效
+  ERROR_CODE_RESOURCE_NOT_FOUND = 3; // 资源不存在
+  ERROR_CODE_PERMISSION_DENIED = 4; // 权限不足
+  ERROR_CODE_DUPLICATE = 5;     // 资源重复
+  ERROR_CODE_INTERNAL = 6;      // 服务内部错误
+}
